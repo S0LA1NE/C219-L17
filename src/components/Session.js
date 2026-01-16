@@ -1,10 +1,13 @@
 import { getSession } from "../api";
+import { useParams } from "react-router-dom";
 
 export default function Session() {
-  // Replace the placeholder catId and sessionId variables with a React Router Hook
-  const catId = "3d-printing-and-design";
-  const sessionId = "3d-printing-metal";
-
+  // In App.js, <NavLink to={session.id}> changes URL to /categories/:catId/:sessionId
+  // React Router matches URL to nested route: sessionId
+  // < Session /> is rendered inside the < Outlet /> of < Category />
+  // useParams() gets sessionId from the URL to display correct data
+  // Therefore, NavLink sets URL dynamically while useParams() reads URL dynamically
+  const { catId, sessionId } = useParams();
   const { name, desc, speaker } = getSession({ catId, sessionId });
 
   return (
